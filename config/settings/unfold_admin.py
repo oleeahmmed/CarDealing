@@ -98,44 +98,176 @@ UNFOLD = {
         lambda request: static("admin/js/custom-admin.js"),
     ],
     "SIDEBAR": {
-        "show_search": True,  # Search in applications and models names
-        "show_all_applications": False,  # Dropdown with all applications and models
+        "show_search": True,
+        "show_all_applications": False,
         "navigation": [
             {
                 "title": _("Data And Analytics"),
-                "separator": True,  # Top border
-                "collapsible": True,  # Collapsible group of links
+                "separator": True,
+                "collapsible": True,
                 "items": [
                     {
                         "title": _("Dashboard"),
-                        "icon": "dashboard",  # Supported icon set: https://fonts.google.com/icons
+                        "icon": "dashboard",
                         "link": reverse_lazy("admin:index"),
-                        # "badge": "sample_app.badge_callback",
                         "permission": lambda request: request.user.is_superuser,
                     },
                 ],
             },
             {
-                "title": _("Authentication"),  # New Section Title
-                "separator": True,  # Add top border for separation
-                "collapsible": True,  # Make the section collapsible
+                "title": _("Authentication"),
+                "separator": True,
+                "collapsible": True,
                 "items": [
                     {
-                        "title": _("Users"),  # Users model
+                        "title": _("Users"),
                         "icon": "people",
                         "link": reverse_lazy("admin:auth_user_changelist"),
                         "permission": lambda request: request.user.is_superuser,
                     },
                     {
-                        "title": _("Groups"),  # Groups model
+                        "title": _("User Profiles"),
+                        "icon": "person",
+                        "link": reverse_lazy("admin:Authentication_userprofile_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Groups"),
                         "icon": "group",
                         "link": reverse_lazy("admin:auth_group_changelist"),
                         "permission": lambda request: request.user.is_superuser,
                     },
                     {
-                        "title": _("Permissions"),  # Permissions model
+                        "title": _("Permissions"),
                         "icon": "lock",
                         "link": reverse_lazy("admin:auth_permission_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                ],
+            },
+            {
+                "title": _("Car Dealing"),
+                "separator": True,
+                "collapsible": True,
+                "items": [
+                    {
+                        "title": _("Customer Profiles"),
+                        "icon": "person",
+                        "link": reverse_lazy("admin:cardealing_customerprofile_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Dealer Profiles"),
+                        "icon": "business",
+                        "link": reverse_lazy("admin:cardealing_dealerprofile_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Commission History"),
+                        "icon": "history",
+                        "link": reverse_lazy("admin:cardealing_commissionhistory_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Vehicles"),
+                        "icon": "directions_car",
+                        "link": reverse_lazy("admin:cardealing_vehicle_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Service Categories"),
+                        "icon": "category",
+                        "link": reverse_lazy("admin:cardealing_servicecategory_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Services"),
+                        "icon": "build",
+                        "link": reverse_lazy("admin:cardealing_service_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Service Availability"),
+                        "icon": "place",
+                        "link": reverse_lazy("admin:cardealing_serviceavailability_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Service Slots"),
+                        "icon": "schedule",
+                        "link": reverse_lazy("admin:cardealing_serviceslot_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Promotions"),
+                        "icon": "local_offer",
+                        "link": reverse_lazy("admin:cardealing_promotion_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Bookings"),
+                        "icon": "event",
+                        "link": reverse_lazy("admin:cardealing_booking_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Webhook Configurations"),
+                        "icon": "webhook",
+                        "link": reverse_lazy("admin:cardealing_webhookconfiguration_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Webhook Events"),
+                        "icon": "event_available",
+                        "link": reverse_lazy("admin:cardealing_webhookevent_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Webhook Logs"),
+                        "icon": "history",
+                        "link": reverse_lazy("admin:cardealing_webhooklog_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Payments"),
+                        "icon": "payment",
+                        "link": reverse_lazy("admin:cardealing_payment_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Payout Requests"),
+                        "icon": "account_balance",
+                        "link": reverse_lazy("admin:cardealing_payoutrequest_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Virtual Cards"),
+                        "icon": "credit_card",
+                        "link": reverse_lazy("admin:cardealing_virtualcard_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Balance Transactions"),
+                        "icon": "account_balance_wallet",
+                        "link": reverse_lazy("admin:cardealing_balancetransaction_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Notifications"),
+                        "icon": "notifications",
+                        "link": reverse_lazy("admin:cardealing_notification_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Reviews"),
+                        "icon": "star",
+                        "link": reverse_lazy("admin:cardealing_review_changelist"),
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Dealer Verification Documents"),
+                        "icon": "verified",
+                        "link": reverse_lazy("admin:cardealing_dealerverificationdocument_changelist"),
                         "permission": lambda request: request.user.is_superuser,
                     },
                 ],

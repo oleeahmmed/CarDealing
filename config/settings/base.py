@@ -32,6 +32,7 @@ INSTALLED_APPS = [
 
     # Your apps
     'Authentication',
+    'cardealing',
 ]
 
 MIDDLEWARE = [
