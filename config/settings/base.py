@@ -33,8 +33,6 @@ INSTALLED_APPS = [
     # Your apps
     'Authentication',
     'core',
-    'hr_payroll',
-    'cardealing',
 ]
 
 MIDDLEWARE = [
