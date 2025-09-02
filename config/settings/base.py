@@ -28,12 +28,47 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt',
     'corsheaders',
     'drf_yasg',
+    
+    # 1. allauth 
 
+    'django.contrib.sites',  
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount', 
 
     # Your apps
     'Authentication',
     'core',
 ]
+
+# 2. allauth Step 2
+SITE_ID = 1
+
+#3. allauth step 3
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',  
+    'allauth.account.auth_backends.AuthenticationBackend',  
+]
+
+ACCOUNT_ADAPTER = 'Authentication.adapters.CustomAccountAdapter'
+ACCOUNT_FORMS = {
+      'signup': 'Authentication.forms.CustomSignupForm'
+  }
+ACCOUNT_SIGNUP_FIELDS = ['username*', 'email*', 'phone_number', 'password1*', 'password2*']  
+ACCOUNT_SIGNUP_FORM_HONEYPOT_FIELD = 'address'
+
+ACCOUNT_LOGIN_BY_CODE_ENABLED = True
+ACCOUNT_LOGIN_BY_CODE_TIMEOUT = 180  # ৩ মিনিট
+ACCOUNT_CHANGE_EMAIL = False  # একাধিক ইমেল অ্যালাউ
+ACCOUNT_MAX_EMAIL_ADDRESSES = 5  
+  
+# 4. Allauth সেটিংস
+ACCOUNT_AUTHENTICATION_METHOD = 'username_email'  # ইউজারনেম বা ইমেল দিয়ে লগইন
+ACCOUNT_EMAIL_REQUIRED = True  # সাইনআপে ইমেল বাধ্যতামূলক
+ACCOUNT_EMAIL_VERIFICATION = 'mandatory'  # ইমেল ভেরিফিকেশন বাধ্যতামূলক
+ACCOUNT_SIGNUP_REDIRECT_URL = '/profile/'  # সাইনআপের পর রিডিরেক্ট
+LOGIN_REDIRECT_URL = '/dashboard/'  # লগইনের পর রিডিরেক্ট
+LOGOUT_REDIRECT_URL = '/'  # লগআউটের পর রিডিরেক্ট
 
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',  # should be high up
@@ -45,6 +80,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    "allauth.account.middleware.AccountMiddleware",
+
 ]
 
 ROOT_URLCONF = 'config.urls'
