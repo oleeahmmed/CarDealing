@@ -1,102 +1,96 @@
-from django.urls import reverse_lazy
-from django.utils.translation import gettext_lazy as _
-from django.utils.functional import lazy
 from django.templatetags.static import static
+from django.utils.translation import gettext_lazy as _
+from django.urls import reverse_lazy
+from django.utils.functional import lazy
+
 static_lazy = lazy(static, str)
 
 UNFOLD = {
-    "SITE_TITLE": "Car Detailing Admin",
-    "SITE_HEADER": "Car Detailing Admin Panel",
+    "SITE_TITLE": "Kreatech ERP",
+    "SITE_HEADER": "Kreatech ERP",
     "SITE_LOGO": static_lazy("images/logo/logo.svg"),
     "SITE_URL": "/",
     "SHOW_HISTORY": True,
     "SHOW_VIEW_ON_SITE": True,
     "ENVIRONMENT": "config.settings.unfold_admin.environment_callback",
     "LOGIN": {
-        "image": "images/login-bg.jpg",
+        "image": static_lazy("images/login-bg.jpg"),
         "redirect_after": lambda request: "/",
     },
-    # "COLORS": {
-    #     "primary": {
-    #         "50": "239 246 255",   # blue-50
-    #         "100": "219 234 254",  # blue-100
-    #         "200": "191 219 254",  # blue-200
-    #         "300": "147 197 253",  # blue-300
-    #         "400": "96 165 250",   # blue-400
-    #         "500": "59 130 246",   # blue-500 (main brand color)
-    #         "600": "37 99 235",    # blue-600
-    #         "700": "29 78 216",    # blue-700
-    #         "800": "30 64 175",    # blue-800
-    #         "900": "30 58 138",    # blue-900
-    #     },
-    #     "secondary": {
-    #         "50": "248 250 252",   # slate-50
-    #         "100": "241 245 249",  # slate-100
-    #         "200": "226 232 240",  # slate-200
-    #         "300": "203 213 225",  # slate-300
-    #         "400": "148 163 184",  # slate-400
-    #         "500": "100 116 139",  # slate-500
-    #         "600": "71 85 105",    # slate-600
-    #         "700": "51 65 85",     # slate-700
-    #         "800": "30 41 59",     # slate-800
-    #         "900": "15 23 42",     # slate-900
-    #     },
-    #     "success": {
-    #         "50": "240 253 244",   # green-50
-    #         "100": "220 252 231",  # green-100
-    #         "200": "187 247 208",  # green-200
-    #         "300": "134 239 172",  # green-300
-    #         "400": "74 222 128",   # green-400
-    #         "500": "34 197 94",    # green-500
-    #         "600": "22 163 74",    # green-600
-    #         "700": "21 128 61",    # green-700
-    #         "800": "22 101 52",    # green-800
-    #         "900": "20 83 45",     # green-900
-    #     },
-    #     "warning": {
-    #         "50": "255 251 235",   # amber-50
-    #         "100": "254 243 199",  # amber-100
-    #         "200": "253 230 138",  # amber-200
-    #         "300": "252 211 77",   # amber-300
-    #         "400": "251 191 36",   # amber-400
-    #         "500": "245 158 11",   # amber-500
-    #         "600": "217 119 6",    # amber-600
-    #         "700": "180 83 9",     # amber-700
-    #         "800": "146 64 14",    # amber-800
-    #         "900": "120 53 15",    # amber-900
-    #     },
-    #     "error": {
-    #         "50": "254 242 242",   # red-50
-    #         "100": "254 226 226",  # red-100
-    #         "200": "254 202 202",  # red-200
-    #         "300": "252 165 165",  # red-300
-    #         "400": "248 113 113",  # red-400
-    #         "500": "239 68 68",    # red-500
-    #         "600": "220 38 38",    # red-600
-    #         "700": "185 28 28",    # red-700
-    #         "800": "153 27 27",    # red-800
-    #         "900": "127 29 29",    # red-900
-    #     },
-    #     "info": {
-    #         "50": "240 249 255",   # sky-50
-    #         "100": "224 242 254",  # sky-100
-    #         "200": "186 230 253",  # sky-200
-    #         "300": "125 211 252",  # sky-300
-    #         "400": "56 189 248",   # sky-400
-    #         "500": "14 165 233",   # sky-500
-    #         "600": "2 132 199",    # sky-600
-    #         "700": "3 105 161",    # sky-700
-    #         "800": "7 89 133",     # sky-800
-    #         "900": "12 74 110",    # sky-900
-    #     },
-    # },
-    "THEME": "auto",  # Options: "light", "dark", "auto"
-    "STYLES": [
-        lambda request: static("admin/css/custom-admin.css"),
-    ],
-    "SCRIPTS": [
-        lambda request: static("admin/js/custom-admin.js"),
-    ],
+    "COLORS": {
+        "primary": {
+            "50": "oklch(0.97 0.013 240)",
+            "100": "oklch(0.93 0.024 240)",
+            "200": "oklch(0.86 0.055 240)",
+            "300": "oklch(0.78 0.108 240)",
+            "400": "oklch(0.69 0.155 240)",
+            "500": "oklch(0.58 0.191 240)",
+            "600": "oklch(0.49 0.204 240)",
+            "700": "oklch(0.42 0.195 240)",
+            "800": "oklch(0.35 0.155 240)",
+            "900": "oklch(0.28 0.108 240)",
+        },
+        "secondary": {
+            "50": "oklch(0.98 0.003 240)",
+            "100": "oklch(0.96 0.006 240)",
+            "200": "oklch(0.90 0.011 240)",
+            "300": "oklch(0.83 0.017 240)",
+            "400": "oklch(0.64 0.015 240)",
+            "500": "oklch(0.49 0.013 240)",
+            "600": "oklch(0.37 0.013 240)",
+            "700": "oklch(0.28 0.013 240)",
+            "800": "oklch(0.19 0.013 240)",
+            "900": "oklch(0.13 0.013 240)",
+        },
+        "success": {
+            "50": "oklch(0.97 0.027 142)",
+            "100": "oklch(0.93 0.055 142)",
+            "200": "oklch(0.87 0.108 142)",
+            "300": "oklch(0.78 0.155 142)",
+            "400": "oklch(0.69 0.191 142)",
+            "500": "oklch(0.64 0.204 142)",
+            "600": "oklch(0.55 0.195 142)",
+            "700": "oklch(0.46 0.155 142)",
+            "800": "oklch(0.37 0.108 142)",
+            "900": "oklch(0.28 0.055 142)",
+        },
+        "warning": {
+            "50": "oklch(0.98 0.027 85)",
+            "100": "oklch(0.95 0.055 85)",
+            "200": "oklch(0.90 0.108 85)",
+            "300": "oklch(0.84 0.155 85)",
+            "400": "oklch(0.78 0.191 85)",
+            "500": "oklch(0.69 0.204 85)",
+            "600": "oklch(0.58 0.195 85)",
+            "700": "oklch(0.46 0.155 85)",
+            "800": "oklch(0.37 0.108 85)",
+            "900": "oklch(0.28 0.055 85)",
+        },
+        "error": {
+            "50": "oklch(0.97 0.027 25)",
+            "100": "oklch(0.93 0.055 25)",
+            "200": "oklch(0.87 0.108 25)",
+            "300": "oklch(0.78 0.155 25)",
+            "400": "oklch(0.69 0.191 25)",
+            "500": "oklch(0.63 0.204 25)",
+            "600": "oklch(0.55 0.195 25)",
+            "700": "oklch(0.46 0.155 25)",
+            "800": "oklch(0.37 0.108 25)",
+            "900": "oklch(0.28 0.055 25)",
+        },
+        "info": {
+            "50": "oklch(0.97 0.027 200)",
+            "100": "oklch(0.93 0.055 200)",
+            "200": "oklch(0.87 0.108 200)",
+            "300": "oklch(0.78 0.155 200)",
+            "400": "oklch(0.69 0.191 200)",
+            "500": "oklch(0.64 0.204 200)",
+            "600": "oklch(0.55 0.195 200)",
+            "700": "oklch(0.46 0.155 200)",
+            "800": "oklch(0.37 0.108 200)",
+            "900": "oklch(0.28 0.055 200)",
+        },
+    },
     "SIDEBAR": {
         "show_search": True,
         "show_all_applications": False,
@@ -109,7 +103,7 @@ UNFOLD = {
                     {
                         "title": _("Dashboard"),
                         "icon": "dashboard",
-                        "link": reverse_lazy("admin:index"),
+                        "link": "/admin/",
                         "permission": lambda request: request.user.is_superuser,
                     },
                 ],
@@ -122,25 +116,129 @@ UNFOLD = {
                     {
                         "title": _("Users"),
                         "icon": "people",
-                        "link": reverse_lazy("admin:auth_user_changelist"),
-                        "permission": lambda request: request.user.is_superuser,
-                    },
-                    {
-                        "title": _("User Profiles"),
-                        "icon": "person",
-                        "link": reverse_lazy("admin:Authentication_userprofile_changelist"),
+                        "link": "/admin/auth/user/",
                         "permission": lambda request: request.user.is_superuser,
                     },
                     {
                         "title": _("Groups"),
                         "icon": "group",
-                        "link": reverse_lazy("admin:auth_group_changelist"),
+                        "link": "/admin/auth/group/",
                         "permission": lambda request: request.user.is_superuser,
                     },
                     {
                         "title": _("Permissions"),
                         "icon": "lock",
-                        "link": reverse_lazy("admin:auth_permission_changelist"),
+                        "link": "/admin/auth/permission/",
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                ],
+            },
+            {
+                "title": _("Core Management"),
+                "separator": True,
+                "collapsible": True,
+                "items": [
+                    {
+                        "title": _("Companies"),
+                        "icon": "business",
+                        "link": "/admin/core/company/",
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                ],
+            },
+            {
+                "title": _("HR & Payroll"),
+                "separator": True,
+                "collapsible": True,
+                "items": [
+                    {
+                        "title": _("Departments"),
+                        "icon": "corporate_fare",
+                        "link": "/admin/hr_payroll/department/",
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Designations"),
+                        "icon": "work",
+                        "link": "/admin/hr_payroll/designation/",
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Employees"),
+                        "icon": "people",
+                        "link": "/admin/hr_payroll/employee/",
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Employee Separations"),
+                        "icon": "exit_to_app",
+                        "link": "/admin/hr_payroll/employeeseparation/",
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Shift Types"),
+                        "icon": "schedule",
+                        "link": "/admin/hr_payroll/shifttype/",
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Shifts"),
+                        "icon": "event",
+                        "link": "/admin/hr_payroll/shift/",
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Rosters"),
+                        "icon": "calendar_today",
+                        "link": "/admin/hr_payroll/roster/",
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Roster Assignments"),
+                        "icon": "assignment_ind",
+                        "link": "/admin/hr_payroll/rosterassignment/",
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Holidays"),
+                        "icon": "event_available",
+                        "link": "/admin/hr_payroll/holiday/",
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Leave Types"),
+                        "icon": "beach_access",
+                        "link": "/admin/hr_payroll/leavetype/",
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Leave Balances"),
+                        "icon": "account_balance",
+                        "link": "/admin/hr_payroll/leavebalance/",
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Leave Applications"),
+                        "icon": "request_page",
+                        "link": "/admin/hr_payroll/leaveapplication/",
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("ZK Devices"),
+                        "icon": "devices",
+                        "link": "/admin/hr_payroll/zkdevice/",
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Attendance Logs"),
+                        "icon": "fingerprint",
+                        "link": "/admin/hr_payroll/attendancelog/",
+                        "permission": lambda request: request.user.is_superuser,
+                    },
+                    {
+                        "title": _("Attendance"),
+                        "icon": "check_circle",
+                        "link": "/admin/hr_payroll/attendance/",
                         "permission": lambda request: request.user.is_superuser,
                     },
                 ],
@@ -153,121 +251,37 @@ UNFOLD = {
                     {
                         "title": _("Customer Profiles"),
                         "icon": "person",
-                        "link": reverse_lazy("admin:cardealing_customerprofile_changelist"),
+                        "link": "/admin/cardealing/customerprofile/",
                         "permission": lambda request: request.user.is_superuser,
                     },
                     {
                         "title": _("Dealer Profiles"),
                         "icon": "business",
-                        "link": reverse_lazy("admin:cardealing_dealerprofile_changelist"),
-                        "permission": lambda request: request.user.is_superuser,
-                    },
-                    {
-                        "title": _("Commission History"),
-                        "icon": "history",
-                        "link": reverse_lazy("admin:cardealing_commissionhistory_changelist"),
+                        "link": "/admin/cardealing/dealerprofile/",
                         "permission": lambda request: request.user.is_superuser,
                     },
                     {
                         "title": _("Vehicles"),
                         "icon": "directions_car",
-                        "link": reverse_lazy("admin:cardealing_vehicle_changelist"),
-                        "permission": lambda request: request.user.is_superuser,
-                    },
-                    {
-                        "title": _("Service Categories"),
-                        "icon": "category",
-                        "link": reverse_lazy("admin:cardealing_servicecategory_changelist"),
+                        "link": "/admin/cardealing/vehicle/",
                         "permission": lambda request: request.user.is_superuser,
                     },
                     {
                         "title": _("Services"),
                         "icon": "build",
-                        "link": reverse_lazy("admin:cardealing_service_changelist"),
-                        "permission": lambda request: request.user.is_superuser,
-                    },
-                    {
-                        "title": _("Service Availability"),
-                        "icon": "place",
-                        "link": reverse_lazy("admin:cardealing_serviceavailability_changelist"),
-                        "permission": lambda request: request.user.is_superuser,
-                    },
-                    {
-                        "title": _("Service Slots"),
-                        "icon": "schedule",
-                        "link": reverse_lazy("admin:cardealing_serviceslot_changelist"),
-                        "permission": lambda request: request.user.is_superuser,
-                    },
-                    {
-                        "title": _("Promotions"),
-                        "icon": "local_offer",
-                        "link": reverse_lazy("admin:cardealing_promotion_changelist"),
+                        "link": "/admin/cardealing/service/",
                         "permission": lambda request: request.user.is_superuser,
                     },
                     {
                         "title": _("Bookings"),
                         "icon": "event",
-                        "link": reverse_lazy("admin:cardealing_booking_changelist"),
-                        "permission": lambda request: request.user.is_superuser,
-                    },
-                    {
-                        "title": _("Webhook Configurations"),
-                        "icon": "webhook",
-                        "link": reverse_lazy("admin:cardealing_webhookconfiguration_changelist"),
-                        "permission": lambda request: request.user.is_superuser,
-                    },
-                    {
-                        "title": _("Webhook Events"),
-                        "icon": "event_available",
-                        "link": reverse_lazy("admin:cardealing_webhookevent_changelist"),
-                        "permission": lambda request: request.user.is_superuser,
-                    },
-                    {
-                        "title": _("Webhook Logs"),
-                        "icon": "history",
-                        "link": reverse_lazy("admin:cardealing_webhooklog_changelist"),
+                        "link": "/admin/cardealing/booking/",
                         "permission": lambda request: request.user.is_superuser,
                     },
                     {
                         "title": _("Payments"),
                         "icon": "payment",
-                        "link": reverse_lazy("admin:cardealing_payment_changelist"),
-                        "permission": lambda request: request.user.is_superuser,
-                    },
-                    {
-                        "title": _("Payout Requests"),
-                        "icon": "account_balance",
-                        "link": reverse_lazy("admin:cardealing_payoutrequest_changelist"),
-                        "permission": lambda request: request.user.is_superuser,
-                    },
-                    {
-                        "title": _("Virtual Cards"),
-                        "icon": "credit_card",
-                        "link": reverse_lazy("admin:cardealing_virtualcard_changelist"),
-                        "permission": lambda request: request.user.is_superuser,
-                    },
-                    {
-                        "title": _("Balance Transactions"),
-                        "icon": "account_balance_wallet",
-                        "link": reverse_lazy("admin:cardealing_balancetransaction_changelist"),
-                        "permission": lambda request: request.user.is_superuser,
-                    },
-                    {
-                        "title": _("Notifications"),
-                        "icon": "notifications",
-                        "link": reverse_lazy("admin:cardealing_notification_changelist"),
-                        "permission": lambda request: request.user.is_superuser,
-                    },
-                    {
-                        "title": _("Reviews"),
-                        "icon": "star",
-                        "link": reverse_lazy("admin:cardealing_review_changelist"),
-                        "permission": lambda request: request.user.is_superuser,
-                    },
-                    {
-                        "title": _("Dealer Verification Documents"),
-                        "icon": "verified",
-                        "link": reverse_lazy("admin:cardealing_dealerverificationdocument_changelist"),
+                        "link": "/admin/cardealing/payment/",
                         "permission": lambda request: request.user.is_superuser,
                     },
                 ],
@@ -275,7 +289,3 @@ UNFOLD = {
         ],
     },
 }
-
-def environment_callback(request):
-    """Return environment info for the admin header"""
-    return ["Development", "warning"] if request.get_host() == "localhost:8000" else ["Production", "success"]
